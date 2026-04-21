@@ -1,5 +1,6 @@
 import * as UserService from "../services/users.service.js";
 import { successResponse } from "../utils/utils.response.js";
+import { apiError } from "../utils/utils.error.js";
 import jwt from 'jsonwebtoken'
 import { env } from "../config/env.js";
 const registerUser = async (req, res) => {
@@ -21,6 +22,7 @@ const registerUser = async (req, res) => {
             success: false,
             message: error.message
         });
+
     }
 };
 
@@ -36,6 +38,7 @@ const loginuser = async (req, res) => {
         if (user) {
             const token = jwt.sign({
                 id: user.id,
+                role: user.role
             }, env.JWT_SECRET, {
                 expiresIn: '15m'
             });

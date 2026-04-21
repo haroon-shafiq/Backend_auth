@@ -2,7 +2,8 @@ import express from "express";
 import studentRouter from "./routes/user.route.js";
 import cors from 'cors'
 import cookieParser from "cookie-parser";
-import { checkAuth } from "./middleware/index.js";
+import { checkAuth } from "./middleware/auth.js";
+import { registerValidator } from "./validators/auth.validator.js";
 
 const app = express();
 
