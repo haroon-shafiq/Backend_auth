@@ -39,12 +39,13 @@ const loginUser = async ({ email, password }) => {
     if (!comparePassword) {
         throw apiError("Invalid credentials", 401)
     }
-    const token = jwt.sign({
-        id: user.id,
-    }, env.JWT_SECRET, {
-        expiresIn: '15m'
-    })
-    return token;
+    // const token = jwt.sign({
+    //     id: user.id,
+    // }, env.JWT_SECRET, {
+    //     expiresIn: '15m'
+    // })
+    // return token;
+    return user;
 }
 
 export { registerUser, loginUser };

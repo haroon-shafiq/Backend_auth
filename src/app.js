@@ -1,12 +1,25 @@
 import express from "express";
 import studentRouter from "./routes/user.route.js";
 import cors from 'cors'
+import cookieParser from "cookie-parser";
+import { checkAuth } from "./middleware/index.js";
 
 const app = express();
 
-app.use(cors())
+
+app.use(cors({
+    origin: "http://localhost:3000",
+    credentials: true
+}));
+
 app.use(express.json());
+app.use(cookieParser());
+app.get('/', checkAuth, (req, res) => {
+    res.send("Hello World");
+})
 app.use('/users', studentRouter)
+
+
 
 
 export default app;

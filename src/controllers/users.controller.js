@@ -1,5 +1,7 @@
 import * as UserService from "../services/users.service.js";
 import { successResponse } from "../utils/utils.response.js";
+import jwt from 'jsonwebtoken'
+import { env } from "../config/env.js";
 const registerUser = async (req, res) => {
     try {
         const { email, password, name } = req.body;
@@ -31,9 +33,35 @@ const loginuser = async (req, res) => {
             });
         }
         const user = await UserService.loginUser({ email, password });
-        return successResponse(res, user, "Login successfully", 201);
+        if (user) {
+            const token = jwt.sign({
+                id: user.id,
+            }, env.JWT_SECRET, {
+                expiresIn: '15m'
+            });
+            res.cookie('token', token, {
+                maxAge: 15 * 24 * 60 * 60 * 1000,
+                httpOnly: true,
+                sameSite: "strict",
+                secure: false
+            })
+            return successResponse(res, user, "Login successfully", 201);
+        }
+        return successResponse(res, null, "Login failed", 401);
+
+        // if (user) {
+        //     res.cookie("token", user, {
+        //         httpOnly: true,
+        //         secure: true,
+        //         maxAge: 15 * 60 * 1000,
+        //         sameSite: "strict"
+        //     })
+        //     return successResponse(res, user, "Login successfully", 201);
+        // }
+
+
     } catch (error) {
-        return res.status(error.statusCode).json({
+        return res.status(401).json({
             success: false,
             message: error.message
         })

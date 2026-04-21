@@ -1,4 +1,5 @@
 import * as UserController from "../controllers/users.controller.js";
+import { checkAuth } from "../middleware/index.js";
 import { Router } from "express";
 
 const router = Router();
