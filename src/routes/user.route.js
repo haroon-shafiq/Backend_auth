@@ -7,5 +7,6 @@ const router = Router();
 
 router.post('/register', registerValidator, validateRequest, UserController.registerUser)
 router.post('/login', UserController.loginuser)
+router.post('/logout', UserController.logout)
 
 export default router

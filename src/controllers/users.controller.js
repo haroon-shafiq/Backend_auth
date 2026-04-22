@@ -15,7 +15,7 @@ const registerUser = async (req, res) => {
 
         const user = await UserService.registerUser({ email, password, name });
 
-        return successResponse(res, user, "User created successfully", 201);
+        return successResponse(res, "User created successfully", 201);
 
     } catch (error) {
         return res.status(error.statusCode).json({
@@ -48,7 +48,7 @@ const loginuser = async (req, res) => {
                 sameSite: "strict",
                 secure: false
             })
-            return successResponse(res, user, "Login successfully", 201);
+            return successResponse(res, "Login successfully", 201);
         }
         return successResponse(res, null, "Login failed", 401);
 
@@ -70,5 +70,8 @@ const loginuser = async (req, res) => {
         })
     }
 }
-
-export { registerUser, loginuser };
+const logout = async (req,res) => {
+    res.clearCookie('token'); 
+    return res.status(200).json({ message: "Logged out successfully" });
+}
+export { registerUser, loginuser, logout };

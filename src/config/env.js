@@ -8,5 +8,6 @@ if (!process.env.PORT) {
 
 export const env = {
     PORT: process.env.PORT,
-    JWT_SECRET: process.env.JWT_SECRET
+    JWT_SECRET: process.env.JWT_SECRET,
+    BASE_URL: process.env.BASE_URL
 };
